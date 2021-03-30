@@ -1,1 +1,7 @@
-Welcome to the esterhazyiskola wiki!
+Fontos információk az oldal fejlesztésével, illetve üzemeltetésével kapcsolatban
+
+ * Az oldal a Grav CMS keretrendszerben került fejlesztésre, mivel az egyik fontos feltétel a specifikáció során az volt, hogy ne használjunk adatbázist a tárolásra.
+ * Az aktuális Grav verzió 1.6.26. Ezt csak nagy körültenkitéssel frissítsük, mert több olyan helyen is lett a kód módosítva, amit egy frissítés felülírhat.
+ * A pluginekhez és a témákhoz is érkeznek rendszeresen frissítések, de ezeket sem kell futtatni gyakran, fontos előtte átgondolni, mit írhatnak felül a frissítések?
+ * A Naptár oldal az _emuesemenyek@gmail.com_ fiók naptárjából dolgozik. A `user/data/calendars/sync-calendars.php` felelős azért, hogy a naptárból az adatok ugyanebbe a mappába letöltésre kerüljenek _ics_ fájlformátumban. A parancs futtatásáról a hoszton beállított CRON feladat gondoskodik: `*/10 	* 	* 	* 	* 	/usr/local/bin/php /home/esterhaz/public_html/parphis/user/data/calendars/sync-calendars.php`. Tehát 10 percenként kerül mentésre mind a három, alsósl, felsős, és egész iskolát érintő naptár tartalom. Az esetleges hibák a hoszt gyökerében, logfájlban olvashatók.
+ * Az oldal adminisztrációs felülete úgy érhető el, hogy a főoldal címének a végére a `/admin` részt beillesztjük. Ekkor az `emu_admin` felhasználóval be lehet lépni.
